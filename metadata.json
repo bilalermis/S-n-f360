@@ -1,0 +1,6 @@
+{
+  "name": "Sınıf360",
+  "description": "Sınıfın bütün ihtiyaçları tek bir ekranda. Çevrim dışı öncelikli dijital sınıf yönetimi ve öğrenme platformu.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
