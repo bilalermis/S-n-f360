@@ -98,12 +98,16 @@ export default function App() {
 
   // Bootstrap settings from IndexedDB
   useEffect(() => {
-    void ensureBaseSettings().then((s) => {
-      setTheme(s.theme);
-      setHighContrast(s.highContrast);
-      setFontScale(s.fontScale);
-      setHasPin(Boolean(s.pinHash));
-    });
+    void ensureBaseSettings()
+      .then((s) => {
+        setTheme(s.theme);
+        setHighContrast(s.highContrast);
+        setFontScale(s.fontScale);
+        setHasPin(Boolean(s.pinHash));
+      })
+      .catch(() => {
+        // Ignore storage initialization errors on restricted private browsers
+      });
   }, [setTheme, setHighContrast, setFontScale, setHasPin]);
 
   // Apply theme, high contrast, and font scale classes to <html>

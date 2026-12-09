@@ -36,14 +36,19 @@ export const SecondScreenView: React.FC = () => {
 
   useEffect(() => {
     if (typeof BroadcastChannel === 'undefined') return;
-    const ch = new BroadcastChannel('sinif360-display-sync');
-    ch.onmessage = (event: MessageEvent<DisplaySyncPayload>) => {
-      if (event.data?.type === 'SYNC_STATE') {
-        setTimer(event.data.timer);
-        setSpotlightName(event.data.spotlightStudentName ?? null);
-      }
-    };
-    return () => ch.close();
+    let ch: BroadcastChannel | null = null;
+    try {
+      ch = new BroadcastChannel('sinif360-display-sync');
+      ch.onmessage = (event: MessageEvent<DisplaySyncPayload>) => {
+        if (event.data?.type === 'SYNC_STATE') {
+          setTimer(event.data.timer);
+          setSpotlightName(event.data.spotlightStudentName ?? null);
+        }
+      };
+    } catch {
+      return;
+    }
+    return () => ch?.close();
   }, []);
 
   const currentStage = timer.stages[timer.activeStageIndex];

@@ -20,5 +20,25 @@
   <body class="bg-[#F7F8FA] text-[#111827] dark:bg-[#0B111A] dark:text-[#F1F5F9] antialiased selection:bg-[#0F5C6E]/20">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Static GitHub Pages root-folder fallback:
+      // If GitHub Pages is configured to serve "/ (root)" directly without running Vite,
+      // /src/main.tsx cannot execute in the browser. Automatically redirect to the prebuilt ./docs/ bundle.
+      (function () {
+        if (window.location.pathname.indexOf('/docs') !== -1) return;
+        window.setTimeout(function () {
+          var root = document.getElementById('root');
+          if (root && root.childElementCount === 0 && !window.__SINIF360_MOUNTED__) {
+            fetch('./docs/index.html', { method: 'HEAD' })
+              .then(function (res) {
+                if (res.ok) {
+                  window.location.replace('./docs/' + window.location.search + window.location.hash);
+                }
+              })
+              .catch(function () {});
+          }
+        }, 600);
+      })();
+    </script>
   </body>
 </html>

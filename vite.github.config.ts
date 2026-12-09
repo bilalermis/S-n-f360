@@ -6,22 +6,21 @@ import {defineConfig} from 'vite';
 import {viteSingleFile} from 'vite-plugin-singlefile';
 
 /**
- * GitHub Pages & Single-File HTML Build Configuration.
- * Bundles all React code, Tailwind CSS, icons, and bundled fonts into a single
- * self-contained `docs/index.html` that works cleanly on:
- *   1. GitHub Pages (/docs folder, project subpaths like https://user.github.io/sinif360/)
- *   2. Direct local HTML file opening in Chromium/Edge/Firefox
+ * Production Single-File HTML & GitHub Pages (/docs) Build Configuration.
+ * Produces a clean, production-minified, self-contained `docs/index.html`
+ * with all JS, CSS, and local fonts inlined + `.nojekyll` and Turkish PDF fonts.
  */
 export default defineConfig({
   base: './',
+  define: {
+    'process.env.NODE_ENV': JSON.stringify('production'),
+  },
   plugins: [
     react(),
     tailwindcss(),
-    viteSingleFile({
-      removeViteModuleLoader: true,
-    }),
+    viteSingleFile(),
     {
-      name: 'write-github-pages-nojekyll',
+      name: 'prepare-github-docs-output',
       apply: 'build',
       closeBundle(error?: Error) {
         if (error) return;
@@ -42,5 +41,6 @@ export default defineConfig({
     emptyOutDir: true,
     assetsInlineLimit: 100_000_000,
     cssCodeSplit: false,
+    minify: 'esbuild',
   },
 });

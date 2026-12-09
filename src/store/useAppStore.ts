@@ -56,7 +56,11 @@ let syncChannel: BroadcastChannel | null = null;
 function getSyncChannel(): BroadcastChannel | null {
   if (typeof window === 'undefined' || typeof BroadcastChannel === 'undefined') return null;
   if (!syncChannel) {
-    syncChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
+    try {
+      syncChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
+    } catch {
+      return null;
+    }
   }
   return syncChannel;
 }

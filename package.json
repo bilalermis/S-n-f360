@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
-    "build:html": "vite build --config vite.github.config.ts",
+    "build": "NODE_ENV=production vite build",
+    "build:html": "NODE_ENV=production vite build --config vite.github.config.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
